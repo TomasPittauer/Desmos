@@ -1,59 +1,44 @@
 import pyautogui
 import time
 
-def type_vertical_bar():
-    pyautogui.hotkey('altright', 'w')
+def vertical_bar():
+    pyautogui.hotkey('altright','shift','#')
 
-def squared():
-    pyautogui.moveTo(135, 1003) #Icon
-    pyautogui.click()
-    pyautogui.moveTo(705, 835) # squared
-    pyautogui.click()
-    pyautogui.moveTo(567, 439) # close icon
-    pyautogui.click()
-    pyautogui.moveTo(567, 239) # click into pole
-    pyautogui.click()
+def squared(x):
+    pyautogui.hotkey('shift', '6')
+    pyautogui.press(f"{x}")  # number
+    pyautogui.press('down')
 
-def type_zavorka():
-    pyautogui.moveTo(135, 1003) #Icon
-    pyautogui.click()
-    pyautogui.moveTo(619, 885) # )
-    pyautogui.click()
-    pyautogui.moveTo(567, 439) # close icon
-    pyautogui.click()
-    pyautogui.moveTo(567, 239) # click into pole
-    pyautogui.click()
+def zavorka():
+    pyautogui.write("()")
+    pyautogui.press('left') # dont forget to go "right" afterwards
 
-def type_plus():
-    pyautogui.moveTo(135, 1003)  # Icon
-    pyautogui.click()
-    pyautogui.moveTo(1214, 989)  # +
-    pyautogui.click()
-    pyautogui.moveTo(567, 439)  # close icon
-    pyautogui.click()
-    pyautogui.moveTo(567, 239)  # click into pole
-    pyautogui.click()
+def skip():
+    pyautogui.press('right')
 
 def make_a_square(a,b,size):
-    pyautogui.write('max(')
-    type_vertical_bar()
+    pyautogui.write('max')
+    zavorka()
+    pyautogui.hotkey('altright','shift','#')
     pyautogui.write(f"x-{a}")
-    type_vertical_bar()
+    pyautogui.hotkey('altright','shift','#')
     pyautogui.write(',')
-    type_vertical_bar()
+    pyautogui.hotkey('altright','shift','#')
     pyautogui.write(f"y-{b}")
-    type_vertical_bar()
-    type_zavorka()
+    pyautogui.hotkey('altright','shift','#')
+    skip()
     pyautogui.write(f"={size}")
 
 def make_a_circle(a,b,size):
-    pyautogui.write(f"(x-{a}")
-    type_zavorka()
-    squared()
-    type_plus()
-    pyautogui.write(f"(y-{b}")
-    type_zavorka()
-    squared()
+    zavorka()
+    pyautogui.write(f"x-{a}")
+    skip()
+    squared(2)
+    pyautogui.write('+')
+    zavorka()
+    pyautogui.write(f"y-{b}")
+    skip()
+    squared(2)
     pyautogui.write(f"={size}")
 
 
@@ -67,6 +52,7 @@ y = int(hodnoty[1])
 size = int(hodnoty[2])
 
 pyautogui.hotkey('alt', 'tab')
+time.sleep(1)
 pyautogui.moveTo(273, 240)
 pyautogui.click()
 
